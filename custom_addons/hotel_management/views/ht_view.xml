@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Room Type Actions & Views (Minimal Changes) -->
+    <record id="view_hotel_room_type_tree" model="ir.ui.view">
+        <field name="name">hotel.room.type.tree</field>
+        <field name="model">hotel.room.type</field>
+        <field name="arch" type="xml">
+            <tree string="Loại phòng">
+                <field name="name"/>
+                <field name="code"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_hotel_room_type_form" model="ir.ui.view">
+        <field name="name">hotel.room.type.form</field>
+        <field name="model">hotel.room.type</field>
+        <field name="arch" type="xml">
+            <form string="Loại phòng">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hotel_room_type" model="ir.actions.act_window">
+        <field name="name">Loại phòng</field>
+        <field name="res_model">hotel.room.type</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Service Actions & Views (Minimal Changes) -->
+    <record id="view_hotel_service_tree" model="ir.ui.view">
+        <field name="name">hotel.service.tree</field>
+        <field name="model">hotel.service</field>
+        <field name="arch" type="xml">
+            <tree string="Dịch vụ">
+                <field name="name"/>
+                <field name="price"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_hotel_service_form" model="ir.ui.view">
+        <field name="name">hotel.service.form</field>
+        <field name="model">hotel.service</field>
+        <field name="arch" type="xml">
+            <form string="Dịch vụ">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="price"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hotel_service" model="ir.actions.act_window">
+        <field name="name">Dịch vụ đi kèm</field>
+        <field name="res_model">hotel.service</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- CUSTOMER VIEWS (UPDATED) -->
+    <record id="view_hotel_customer_tree" model="ir.ui.view">
+        <field name="name">hotel.customer.tree</field>
+        <field name="model">hotel.customer</field>
+        <field name="arch" type="xml">
+            <tree string="Khách hàng" default_order="name">
+                <field name="name"/>
+                <field name="identity_card"/>
+                <field name="phone"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_hotel_customer_form" model="ir.ui.view">
+        <field name="name">hotel.customer.form</field>
+        <field name="model">hotel.customer</field>
+        <field name="arch" type="xml">
+            <form string="Khách hàng">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Tên khách hàng"/>
+                        </h1>
+                    </div>
+                    <group string="Thông tin">
+                        <group>
+                            <field name="identity_card"/>
+                            <field name="phone"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_hotel_customer_search" model="ir.ui.view">
+        <field name="name">hotel.customer.search</field>
+        <field name="model">hotel.customer</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm Khách hàng">
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="identity_card"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_hotel_customer" model="ir.actions.act_window">
+        <field name="name">Khách hàng</field>
+        <field name="res_model">hotel.customer</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_hotel_customer_search"/>
+    </record>
+
+
+    <!-- ROOM VIEWS (UPDATED) -->
+    <record id="view_hotel_room_tree" model="ir.ui.view">
+        <field name="name">hotel.room.tree</field>
+        <field name="model">hotel.room</field>
+        <field name="arch" type="xml">
+            <tree string="Phòng khách sạn">
+                <field name="name"/>
+                <field name="floor"/>
+                <field name="type_id"/>
+                <field name="price_per_night"/>
+                <field name="status" widget="badge" decoration-success="status == 'available'" decoration-danger="status == 'occupied'" decoration-warning="status == 'maintenance'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_hotel_room_form" model="ir.ui.view">
+        <field name="name">hotel.room.form</field>
+        <field name="model">hotel.room</field>
+        <field name="arch" type="xml">
+            <form string="Phòng khách sạn">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="floor"/>
+                            <field name="type_id"/>
+                        </group>
+                        <group>
+                            <field name="price_per_night"/>
+                            <field name="status"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hotel_room" model="ir.actions.act_window">
+        <field name="name">Phòng khách sạn</field>
+        <field name="res_model">hotel.room</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+    <!-- BOOKING VIEWS (UPDATED) -->
+    <record id="view_hotel_booking_tree" model="ir.ui.view">
+        <field name="name">hotel.booking.tree</field>
+        <field name="model">hotel.booking</field>
+        <field name="arch" type="xml">
+            <tree string="Booking" decoration-info="state == 'draft'" decoration-success="state == 'confirmed'" decoration-muted="state == 'done'">
+                <field name="code"/>
+                <field name="customer_id"/>
+                <field name="room_id"/>
+                <field name="check_in"/>
+                <field name="check_out"/>
+                <field name="total_amount"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'confirmed'" decoration-muted="state == 'done'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_hotel_booking_form" model="ir.ui.view">
+        <field name="name">hotel.booking.form</field>
+        <field name="model">hotel.booking</field>
+        <field name="arch" type="xml">
+            <form string="Booking">
+                <header>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="customer_id" options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="room_id" options="{'no_create': True}"/>
+                            <field name="check_in"/>
+                            <field name="check_out"/>
+                        </group>
+                        <group>
+                            <field name="duration" readonly="1"/>
+                            <field name="total_amount" style="font-size: 1.5em; font-weight: bold;"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Dịch vụ thêm">
+                            <field name="service_ids" widget="many2many_tags"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_hotel_booking_search" model="ir.ui.view">
+        <field name="name">hotel.booking.search</field>
+        <field name="model">hotel.booking</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm Booking">
+                <field name="customer_id" string="Khách hàng"/>
+                <field name="room_id" string="Phòng"/>
+                
+                <filter name="today_booking" string="Booking hôm nay" domain="[('check_in', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                
+                <group expand="1" string="Group By">
+                    <filter string="Phòng" name="group_by_room" context="{'group_by':'room_id'}"/>
+                    <filter string="Trạng thái" name="group_by_state" context="{'group_by':'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_hotel_booking" model="ir.actions.act_window">
+        <field name="name">Phiếu Đặt phòng</field>
+        <field name="res_model">hotel.booking</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_hotel_booking_search"/>
+    </record>
+
+</odoo>

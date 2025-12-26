@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Top Menu -->
+    <menuitem id="menu_hotel_management_root"
+              name="Quản lý Khách sạn"
+              web_icon="hotel_management,static/description/icon.png"
+              sequence="1"/>
+
+    <!-- Menu 1: Lễ tân -->
+    <menuitem id="menu_reception"
+              name="Lễ tân"
+              parent="menu_hotel_management_root"
+              sequence="10"/>
+
+    <menuitem id="menu_hotel_booking"
+              name="Đặt phòng"
+              parent="menu_reception"
+              action="action_hotel_booking"
+              sequence="1"/>
+
+    <menuitem id="menu_hotel_customer"
+              name="Khách hàng"
+              parent="menu_reception"
+              action="action_hotel_customer"
+              sequence="2"/>
+
+    <!-- Menu 2: Quản lý Phòng -->
+    <menuitem id="menu_room_management"
+              name="Quản lý Phòng"
+              parent="menu_hotel_management_root"
+              sequence="20"/>
+
+    <menuitem id="menu_hotel_room"
+              name="Danh sách Phòng"
+              parent="menu_room_management"
+              action="action_hotel_room"
+              sequence="1"/>
+
+    <!-- Menu 3: Cấu hình -->
+    <menuitem id="menu_configuration"
+              name="Cấu hình"
+              parent="menu_hotel_management_root"
+              sequence="30"/>
+
+    <menuitem id="menu_hotel_room_type"
+              name="Loại phòng"
+              parent="menu_configuration"
+              action="action_hotel_room_type"
+              sequence="1"/>
+
+    <menuitem id="menu_hotel_service"
+              name="Dịch vụ"
+              parent="menu_configuration"
+              action="action_hotel_service"
+              sequence="2"/>
+
+</odoo>
